@@ -1,0 +1,25 @@
+[package]
+name = "kobikom-laravel"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+authors = ["Tolga Can Günel"]
+description = "Kobikom SMS sender and API client for Laravel Rust."
+homepage = "https://www.kobikom.com.tr"
+repository = "https://github.com/tcgunel/kobikom-laravel-rust"
+documentation = "https://docs.rs/kobikom-laravel"
+readme = "README.md"
+license = "MIT"
+keywords = ["laravel", "kobikom", "sms", "otp", "turkey"]
+categories = ["web-programming", "api-bindings"]
+include = ["src/**", "examples/**", "tests/**", "Cargo.toml", "README.md", "CHANGELOG.md", "LICENSE"]
+
+[dependencies]
+# Laravel Rust is pre-1.0: every minor release may break its API, so the
+# range stops before the next one and is widened only after testing it.
+laravel = { package = "laravel-rust", version = ">=0.2, <0.3", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
